@@ -4,12 +4,12 @@ from typing import Any
 
 import numpy as np
 
-from dspy.adapters.chat_adapter import ChatAdapter, FieldInfoWithName, field_header_pattern
+from dspy.adapters.chat_adapter import FieldInfoWithName, field_header_pattern
 from dspy.clients.lm import LM
+from dspy.dsp.utils.settings import settings
 from dspy.dsp.utils.utils import dotdict
 from dspy.signatures.field import OutputField
 from dspy.utils.callback import with_callbacks
-from dspy.dsp.utils.settings import settings
 
 
 class DummyLM(LM):
@@ -105,7 +105,7 @@ class DummyLM(LM):
                 # Fallback to ChatAdapter if no adapter is set
                 from dspy.adapters.chat_adapter import ChatAdapter
                 adapter = ChatAdapter()
-            
+
             # Try to use role="assistant" if the adapter supports it (like JSONAdapter)
             try:
                 return adapter.format_field_with_value(fields_with_values, role="assistant")
