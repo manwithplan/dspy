@@ -95,7 +95,6 @@ class DummyLM(LM):
     @with_callbacks
     def __call__(self, prompt=None, messages=None, **kwargs):
         def format_answer_fields(field_names_and_values: dict[str, Any]):
-            # This should actually get the current adapter rather than default to chat adapter
             fields_with_values = {
                 FieldInfoWithName(name=field_name, is_placeholder=False, info=OutputField()): value
                 for field_name, value in field_names_and_values.items()
